@@ -6,6 +6,7 @@ from src.damagable import Damagable
 from src.chip import Chip
 
 class Player(Damagable):
+    """Класс игрока"""
     def __init__(self, name: str, balance: Chip, luck: Luck, health: Health, damage: Damage, armor: Armor):
         self.name = name
         self.balance = balance

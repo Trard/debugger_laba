@@ -1,13 +1,10 @@
 from src.goose.Goose import Goose
 from src.attributes.damage import Damage
-from src.collections.chip_collection import ChipCollection
 from src.casino import Casino
 from src.player import Player
 from src.attributes.luck import Luck
 from src.attributes.health import Health
-from src.attributes.damage import Damage
 from src.attributes.armor import Armor
-from src.damagable import Damagable
 from src.chip import Chip
 from src.goose.HonkGoose import HonkGoose
 from src.goose.WarGoose import WarGoose
@@ -16,12 +13,15 @@ from src.events.honk_event import HonkEvent
 from src.events.steal_event import StealEvent
 from src.events.goose_attack_event import AttackEvent
 from src.events.gamble_event import GambleEvent
+import time
 
 def main() -> None:
-    run_simulation(steps=100, seed=100)
+    """Точка входа. Запускает симуляцию в 100 шагов."""
+    run_simulation(steps=100)
 
-def run_simulation(steps: int = 20, seed: int = 1) -> None:
-    casino = Casino()
+def run_simulation(steps: int = 20, seed: int = int(time.time())) -> None:
+    """Запускает симуляцию с данным числом шагов и сидом"""
+    casino = Casino(seed)
 
     player1 = Player("Эдик", Chip(200), Luck(0.2), Health(20), Damage(2), Armor(2))
     player2 = Player("Егор", Chip(120), Luck(0.6), Health(20), Damage(5), Armor(1))

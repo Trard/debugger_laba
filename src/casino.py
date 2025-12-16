@@ -10,15 +10,20 @@ import random
 import abc
 
 class Event(abc.ABC):
+    """Событие которое может произойти в игре"""
     def __init__(self, name: str, weight: int):
         self.name = name
         self.weight = weight
 
     @abc.abstractmethod
     def action(self, casino: Casino, rand: int):
-        """Воспроизводит действие"""
+        """Воспроизводит действие события"""
 
 class Casino:
+    """
+    Основной класс, который заведует регистрацией начальных условий симуляции,
+    хранит данные симуляции.
+    """
     def __init__(self, seed: int = int(time.time())) -> None:
         self.random = random.Random(seed)
         self.players = PlayerCollection()
@@ -26,18 +31,22 @@ class Casino:
         self.events = EventCollection()
         self.goose_balances: dict[Goose, Chip] = {}
         self.goose_incomes: dict[Goose, Chip] = {}
-        
+
     def register_player(self, player: Player):
+        """Добавляет игрока в симуляцию"""
         self.players.append(player)
 
     def register_goose(self, goose: Goose):
+        """Добавляет гуся в симуляцию"""
         self.gooses.append(goose)
 
     def register_event(self, event: Event):
+        """Добавляет событие в симуляцию"""
         self.events.append(event)
 
     def step(self):
-        rand = random.randint(1, sys.maxsize)
+        """Производится шаг симуляции"""
+        rand = self.random.randint(1, sys.maxsize)
         event = self.events.choose_n_based_on_weight(rand)
 
         event.action(self, rand)
@@ -56,6 +65,7 @@ class Casino:
 
 class EventCollection(list[Event]):
     def weight_sum(self) -> int:
+        """Функция для нахождения общего веса событий"""
         weight_sum = 0
 
         for event in self:
@@ -64,6 +74,7 @@ class EventCollection(list[Event]):
         return weight_sum
 
     def choose_n_based_on_weight(self, n: int) -> Event:
+        """Выбирает ивент основываясь на весе"""
         weight_sum = self.weight_sum()
         chosen = n % weight_sum
 
@@ -72,5 +83,5 @@ class EventCollection(list[Event]):
 
             if weight_sum <= chosen:
                 return event
-            
+
         raise IndexError()

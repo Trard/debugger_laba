@@ -3,6 +3,7 @@ from src.casino import Event
 from src.chip import Chip
 
 class StealEvent(Event):
+    """Событие кражи гусем у игрока фишек"""
     def action(self, casino: Casino, rand: int):
         goose = casino.gooses.random(rand)
         player = casino.players.random(rand)

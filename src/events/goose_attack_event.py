@@ -2,6 +2,7 @@ from src.casino import Casino
 from src.casino import Event
 
 class AttackEvent(Event):
+    """Событие атаки игрока гусем"""
     def action(self, casino: Casino, rand: int):
         goose = casino.gooses.first_war_goose()
 

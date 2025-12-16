@@ -6,6 +6,7 @@ from src.attributes.armor import Armor
 from src.damagable import Damagable
 
 class Goose(Damagable):
+    """Гусь обыкновенный"""
     def __init__(
         self,
         speed: Speed = Speed(0.5),
@@ -19,8 +20,9 @@ class Goose(Damagable):
         self.damage = damage
         self.armor = armor
         self.loudness = loudness
-    
+
     def honk(self):
+        """Крик гуся"""
         if (self.loudness.amount > 50):
             print("Гусь крикнул громко")
         else:
