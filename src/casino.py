@@ -29,8 +29,8 @@ class Casino:
         self.players = PlayerCollection()
         self.gooses = GooseCollection()
         self.events = EventCollection()
-        self.goose_balances: dict[Goose, Chip] = {}
-        self.goose_incomes: dict[Goose, Chip] = {}
+        self.goose_balances: dict[str, Chip] = {}
+        self.goose_incomes: dict[str, Chip] = {}
 
     def register_player(self, player: Player):
         """Добавляет игрока в симуляцию"""
