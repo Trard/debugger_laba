@@ -51,7 +51,7 @@ class Casino:
 
         event.action(self, rand)
 
-        dead_players = list(filter(lambda p: p.health.amount <= 0, self.players))
+        dead_players = list(filter(lambda p: p.is_dead(), self.players))
 
         for player in dead_players:
             print(f"Игрок {player.name} умер")

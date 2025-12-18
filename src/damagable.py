@@ -17,3 +17,6 @@ class Damagable(ABC):
             return
 
         self.health.amount -= applicable_damage
+
+    def is_dead(self):
+        return self.health.amount == 0
