@@ -17,7 +17,7 @@ import time
 
 def main() -> None:
     """Точка входа. Запускает симуляцию в 100 шагов."""
-    run_simulation(steps=100)
+    run_simulation(steps=100000, seed=10)
 
 def run_simulation(steps: int = 20, seed: int = int(time.time())) -> None:
     """Запускает симуляцию с данным числом шагов и сидом"""
@@ -59,7 +59,7 @@ def run_simulation(steps: int = 20, seed: int = int(time.time())) -> None:
         if (len(casino.players) == 0):
             print("Не осталось игроков. Игра закончена")
             break
-
+        
         if (len(casino.gooses) == 0):
             print("Не осталось гусей. Игра закончена")
             break
